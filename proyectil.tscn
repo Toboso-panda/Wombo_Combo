@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://yr61smrnqo0h"]
+
+[ext_resource type="Script" uid="uid://drta6cdic1dy3" path="res://Proyectil.cs" id="1_etydj"]
+[ext_resource type="Texture2D" uid="uid://bnmo7otdptgay" path="res://icon.svg" id="2_oby6o"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_af5g7"]
+
+[node name="Proyectil" type="Area2D" unique_id=401539841]
+script = ExtResource("1_etydj")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1519668212]
+position = Vector2(0, 9.536743e-07)
+scale = Vector2(0.15624999, 0.15624999)
+texture = ExtResource("2_oby6o")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=561977792]
+shape = SubResource("RectangleShape2D_af5g7")

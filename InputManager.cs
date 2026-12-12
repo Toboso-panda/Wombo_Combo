@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public partial class InputSystem : Sprite2D
+public partial class InputManager : Node
 {
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -11,5 +11,10 @@ public partial class InputSystem : Sprite2D
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
+			for (int i = 1; i <= 4; i++)
+			{
+					if (Input.IsActionJustPressed($"slot_{i}"))
+							GD.Print($"Slot {i} premut");
+			}
 	}
 }

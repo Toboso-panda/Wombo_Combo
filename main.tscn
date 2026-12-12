@@ -1,12 +1,22 @@
 [gd_scene format=3 uid="uid://cgqom38a38jy6"]
 
+[ext_resource type="Script" uid="uid://dlix4pga6he70" path="res://Timer.cs" id="1_h2yge"]
 [ext_resource type="Texture2D" uid="uid://bnmo7otdptgay" path="res://icon.svg" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://dwgc3rcr6t8ic" path="res://InputSystem.cs" id="2_0xm2m"]
 
 [node name="Node2D" type="Node2D" unique_id=534925223]
+script = ExtResource("1_h2yge")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1018068233]
-position = Vector2(182.32813, 176)
-scale = Vector2(56.67188, 46.000004)
+position = Vector2(40.999996, 3.0000305)
+scale = Vector2(0.616, 0.5)
 texture = ExtResource("1_ig7tw")
 script = ExtResource("2_0xm2m")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1785647837]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1001156419]
+offset_left = 40.0
+offset_top = 8.0
+offset_right = 76.0
+offset_bottom = 31.0

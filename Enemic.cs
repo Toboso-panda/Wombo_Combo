@@ -5,6 +5,14 @@ public partial class Enemic : CharacterBody2D
 	[Export]
 	public float Vida { get; set; } = 2.0f;
 
+	// mal que fa al jugador per segon mentre el toca
+	[Export]
+	public float MalPerSegon { get; set; } = 20.0f;
+
+	// punts que dona en morir
+	[Export]
+	public int Punts { get; set; } = 10;
+
 	// NOMÉS PER PROVES: en morir reapareix al mateix lloc al cap d'1 s
 	[Export]
 	public bool Reapareix { get; set; } = false;
@@ -69,6 +77,9 @@ public partial class Enemic : CharacterBody2D
 		GD.Print($"Enemic rep {mal} de mal, vida: {Vida}");
 		if (Vida <= 0)
 		{
+			Jugador jugador = GetTree().GetFirstNodeInGroup("jugador") as Jugador;
+			jugador?.SumarPunts(Punts);
+
 			if (Reapareix)
 			{
 				PackedScene escena = GD.Load<PackedScene>(SceneFilePath);

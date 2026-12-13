@@ -12,8 +12,27 @@ public partial class Jugador : CharacterBody2D
 	[Export]
 	public float AngleVentall { get; set; } = 15.0f;
 
+	[Export]
+	public float Vida { get; set; } = 100.0f;
+
+	public int Punts { get; private set; } = 0;
+
+	public override void _Ready()
+	{
+		AddToGroup("jugador");
+	}
+
 	public override void _PhysicsProcess(double delta)
 	{
+		// mal de contacte: cada enemic que toca el jugador fa mal per segon
+		foreach (Node2D body in GetNode<Area2D>("Hurtbox").GetOverlappingBodies())
+		{
+			if (body is Enemic enemic)
+			{
+				RebreMal(enemic.MalPerSegon * (float)delta);
+			}
+		}
+
 		Vector2 direction = Input.GetVector("move_left", "move_right", "move_up", "move_down");
 		Velocity = direction * Speed;
 		MoveAndSlide();
@@ -22,6 +41,26 @@ public partial class Jugador : CharacterBody2D
 		{
 			Disparar();
 		}
+	}
+
+	public void RebreMal(float mal)
+	{
+		if (Vida <= 0)
+		{
+			return;
+		}
+
+		Vida -= mal;
+		if (Vida <= 0)
+		{
+			GD.Print($"Game over, punts: {Punts}");
+			GetTree().Paused = true;
+		}
+	}
+
+	public void SumarPunts(int punts)
+	{
+		Punts += punts;
 	}
 
 	private void Disparar()

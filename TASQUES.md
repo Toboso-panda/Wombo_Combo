@@ -66,38 +66,38 @@ Agafa un paquet sencer i treballa'l en una sola branca. Marca't com a responsabl
 - [ ] La dificultat puja amb el temps (més enemics, més tancs)
 
 ### 🔴 C. Pila d'efectes — Responsable: ___
-- [ ] Connectar `ComboDetector` amb la pila d'efectes
-- [ ] En disparar, la bala s'emporta els efectes i la pila es buida
-- [ ] Màxim d'acumulacions per efecte (`[Export]`)
-- [ ] Disparar a mig combo trenca el combo
+- [x] Connectar `ComboDetector` amb la pila d'efectes
+- [x] En disparar, la bala s'emporta els efectes i la pila es buida
+- [x] Màxim d'acumulacions per efecte (`[Export]`)
+- [x] Disparar a mig combo trenca el combo
 
 ### 🟠 C2. Efectes — Responsable: ___
 De més fàcil a més difícil. Amb 4 o 5 n'hi ha prou per dijous.
-- [ ] Més mal
-- [ ] +2 bales en ventall
-- [ ] Perfora
-- [ ] Ralentitza
-- [ ] Rebota a les parets
-- [ ] Duplica
-- [ ] Teledirigida
-- [ ] Explota
-- [ ] Agrupa
+- [x] Més mal
+- [x] +2 bales en ventall
+- [x] Perfora
+- [x] Ralentitza
+- [x] Rebota a les parets
+- [x] Duplica
+- [x] Teledirigida
+- [x] Explota
+- [x] Agrupa
 
 ### 🔴 D. Mapa — Responsable: ___
-- [ ] TileMap gran amb parets amb col·lisió
-- [ ] La càmera segueix el jugador
-- [ ] Les bales s'esborren en xocar o al cap d'un temps
+- [x] TileMap gran amb parets amb col·lisió
+- [x] La càmera segueix el jugador
+- [x] Les bales s'esborren en xocar o al cap d'un temps
 
 ### 🔴 E. Jugador — Responsable: ___
-- [ ] Vida i rebre mal
-- [ ] Game over
-- [ ] Reiniciar la partida
+- [x] Vida i rebre mal
+- [x] Game over
+- [x] Reiniciar la partida
 
 ### 🟠 F. Interfície — Responsable: ___
-- [ ] Punts i vida
-- [ ] Efectes carregats a la pila
-- [ ] Progrés del combo actual
-- [ ] Pantalla de game over amb els punts
+- [x] Punts i vida
+- [x] Efectes carregats a la pila
+- [x] Progrés del combo actual
+- [x] Pantalla de game over amb els punts
 - [ ] (No prioritari) Llista de combos a la pantalla
 
 ### 🟡 G. Art i acabats — Responsable: ___

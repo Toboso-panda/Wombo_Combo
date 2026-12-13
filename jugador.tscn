@@ -8,8 +8,12 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_af5g7"]
 size = Vector2(64, 64)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurtbox"]
+size = Vector2(72, 72)
+
 [node name="Jugador" type="CharacterBody2D" unique_id=963634290]
 script = ExtResource("1_omvyu")
+collision_mask = 3
 ProyectilScene = ExtResource("2_ukil5")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=875796423]
@@ -21,3 +25,10 @@ shape = SubResource("RectangleShape2D_af5g7")
 
 [node name="ComboDetector" type="Node" parent="." unique_id=748291035]
 script = ExtResource("3_combo")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("RectangleShape2D_hurtbox")
+
+[node name="Camera2D" type="Camera2D" parent="."]

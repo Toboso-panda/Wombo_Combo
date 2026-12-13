@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://dlix4pga6he70" path="res://Timer.cs" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://crtd1jwjlupbi" path="res://jugador.tscn" id="2_jugad"]
 [ext_resource type="PackedScene" path="res://enemic.tscn" id="3_enemic"]
+[ext_resource type="PackedScene" path="res://hud.tscn" id="4_hud"]
+[ext_resource type="PackedScene" path="res://mapa.tscn" id="5_mapa"]
 
 [node name="Node2D" type="Node2D" unique_id=534925223]
 script = ExtResource("1_h2yge")
@@ -15,9 +17,14 @@ offset_top = 8.0
 offset_right = 76.0
 offset_bottom = 31.0
 
+[node name="Mapa" parent="." instance=ExtResource("5_mapa")]
+
 [node name="Jugador" parent="." unique_id=1293847561 instance=ExtResource("2_jugad")]
-position = Vector2(576, 324)
+position = Vector2(3200, 3200)
 
 [node name="Enemic" parent="." instance=ExtResource("3_enemic")]
-position = Vector2(900, 324)
+position = Vector2(3500, 3200)
 Reapareix = true
+
+[node name="Hud" parent="." node_paths=PackedStringArray("Jugador") instance=ExtResource("4_hud")]
+Jugador = NodePath("../Jugador")

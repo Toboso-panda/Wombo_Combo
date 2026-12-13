@@ -34,6 +34,10 @@ public partial class ComboDetector : Node
 	//   5 duplica | 6 teledirigida | 7 explota | 8 agrupa
 	[Export] int maxAcumulacions = 3;
 	int[] acumulacions;
+
+	// per a la interfície
+	public int[] Acumulacions => acumulacions;
+	public int MaxAcumulacions => maxAcumulacions;
 	
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -118,6 +122,18 @@ public partial class ComboDetector : Node
 					GD.Print("Combo fallat");
 					Reiniciar();
 			}
+	}
+
+	// Tecles premudes del combo actual (per a la interfície).
+	// Tots els candidats vius comparteixen les primeres 'posicio' tecles.
+	public int[] TeclesPremudes()
+	{
+			for (int c = 0; c < combos.Length; c++)
+			{
+					if (candidats[c])
+							return combos[c][..posicio];
+			}
+			return new int[0];
 	}
 
 	// La bala s'emporta els efectes i la pila es buida

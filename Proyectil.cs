@@ -43,7 +43,15 @@ public partial class Proyectil : Area2D
 	[Export]
 	public float RadiAgrupa { get; set; } = 100.0f;
 
+	// segons que dura la bala
+	[Export]
+	public float TempsVida { get; set; } = 3.0f;
+
+	// capa de col·lisió de les parets
+	const uint CapaParets = 2;
+
 	float temps = 0;
+	float tempsVida = 0;
 	int rebotsFets = 0;
 	List<Enemic> tocats = new List<Enemic>();
 
@@ -59,11 +67,12 @@ public partial class Proyectil : Area2D
 			Teledirigir((float)delta);
 		}
 
-		Position += Direction * Speed * (float)delta;
+		Moure((float)delta);
 
-		if (rebotsFets < Efectes[4])
+		tempsVida += (float)delta;
+		if (tempsVida >= TempsVida)
 		{
-			RebotarVores();
+			QueueFree();
 		}
 
 		temps += (float)delta;
@@ -93,29 +102,30 @@ public partial class Proyectil : Area2D
 		Rotation = Direction.Angle();
 	}
 
-	// Rebota: de moment a les vores de la pantalla (no hi ha parets encara)
-	private void RebotarVores()
+	// Es mou fins a la paret: si en toca una rebota (si li queden rebots) o s'esborra
+	private void Moure(float delta)
 	{
-		Rect2 pantalla = GetViewport().GetCanvasTransform().AffineInverse() * GetViewportRect();
-		Vector2 pos = GlobalPosition;
-		bool rebota = false;
+		Vector2 desti = GlobalPosition + Direction * Speed * delta;
+		var raig = PhysicsRayQueryParameters2D.Create(GlobalPosition, desti, CapaParets);
+		var xoc = GetWorld2D().DirectSpaceState.IntersectRay(raig);
 
-		if ((pos.X < pantalla.Position.X && Direction.X < 0) || (pos.X > pantalla.End.X && Direction.X > 0))
+		if (xoc.Count == 0)
 		{
-			Direction = new Vector2(-Direction.X, Direction.Y);
-			rebota = true;
-		}
-		if ((pos.Y < pantalla.Position.Y && Direction.Y < 0) || (pos.Y > pantalla.End.Y && Direction.Y > 0))
-		{
-			Direction = new Vector2(Direction.X, -Direction.Y);
-			rebota = true;
+			GlobalPosition = desti;
+			return;
 		}
 
-		if (rebota)
+		if (rebotsFets >= Efectes[4])
 		{
-			rebotsFets++;
-			Rotation = Direction.Angle();
+			QueueFree();
+			return;
 		}
+
+		rebotsFets++;
+		Vector2 normal = (Vector2)xoc["normal"];
+		GlobalPosition = (Vector2)xoc["position"] + normal;
+		Direction = Direction.Bounce(normal);
+		Rotation = Direction.Angle();
 	}
 
 	private void Teledirigir(float delta)

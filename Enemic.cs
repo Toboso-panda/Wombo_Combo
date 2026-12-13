@@ -1,0 +1,88 @@
+using Godot;
+
+public partial class Enemic : CharacterBody2D
+{
+	[Export]
+	public float Vida { get; set; } = 2.0f;
+
+	// NOMÉS PER PROVES: en morir reapareix al mateix lloc al cap d'1 s
+	[Export]
+	public bool Reapareix { get; set; } = false;
+
+	// Ralentitza: multiplica la velocitat de l'enemic (1 = normal)
+	public float MultVelocitat { get; private set; } = 1.0f;
+	float tempsLentitud = 0;
+
+	// Agrupa: l'enemic és xuclat cap a un punt
+	[Export]
+	public float VelocitatAtraccio { get; set; } = 400.0f;
+	[Export]
+	public float DuradaAtraccio { get; set; } = 0.5f;
+	Vector2 puntAtraccio;
+	float tempsAtraccio = 0;
+
+	public override void _Ready()
+	{
+		AddToGroup("enemics");
+	}
+
+	public override void _PhysicsProcess(double delta)
+	{
+		if (tempsLentitud > 0)
+		{
+			tempsLentitud -= (float)delta;
+			if (tempsLentitud <= 0)
+			{
+				MultVelocitat = 1.0f;
+			}
+		}
+
+		if (tempsAtraccio > 0)
+		{
+			tempsAtraccio -= (float)delta;
+			GlobalPosition = GlobalPosition.MoveToward(puntAtraccio, VelocitatAtraccio * (float)delta);
+		}
+	}
+
+	public void Atraure(Vector2 punt)
+	{
+		puntAtraccio = punt;
+		tempsAtraccio = DuradaAtraccio;
+	}
+
+	public void Ralentitzar(float mult, float durada)
+	{
+		MultVelocitat = Mathf.Min(MultVelocitat, mult);
+		tempsLentitud = Mathf.Max(tempsLentitud, durada);
+		GD.Print($"Enemic ralentitzat x{MultVelocitat} durant {tempsLentitud}s");
+	}
+
+	public void RebreMal(float mal)
+	{
+		// ja és mort (p. ex. explosió + toc al mateix frame)
+		if (Vida <= 0)
+		{
+			return;
+		}
+
+		Vida -= mal;
+		GD.Print($"Enemic rep {mal} de mal, vida: {Vida}");
+		if (Vida <= 0)
+		{
+			if (Reapareix)
+			{
+				PackedScene escena = GD.Load<PackedScene>(SceneFilePath);
+				Node pare = GetParent();
+				Vector2 pos = GlobalPosition;
+				GetTree().CreateTimer(1.0).Timeout += () =>
+				{
+					Enemic nou = escena.Instantiate<Enemic>();
+					nou.GlobalPosition = pos;
+					nou.Reapareix = true;
+					pare.AddChild(nou);
+				};
+			}
+			QueueFree();
+		}
+	}
+}

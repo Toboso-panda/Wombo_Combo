@@ -28,11 +28,18 @@ public partial class ComboDetector : Node
 	bool[] candidats;     // quins combos encara poden coincidir
 	[Export] float tempsMaxim = 0.5f;  // segons màxims entre tecla i tecla
 	float temps = 0;
+
+	// Pila d'efectes: quantes vegades s'ha fet cada combo (mateix ordre que 'combos')
+	//   0 ventall | 1 mal | 2 ralentitza | 3 perfora | 4 rebota
+	//   5 duplica | 6 teledirigida | 7 explota | 8 agrupa
+	[Export] int maxAcumulacions = 3;
+	int[] acumulacions;
 	
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
 			candidats = new bool[combos.Length];
+			acumulacions = new int[combos.Length];
 			Reiniciar();
 	}
 
@@ -47,6 +54,13 @@ public partial class ComboDetector : Node
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
+			// disparar a mig combo el trenca
+			if (Input.IsActionJustPressed("disparar") && posicio > 0)
+			{
+					GD.Print("Combo trencat (dispar)");
+					Reiniciar();
+			}
+
 			if (posicio > 0)
 			{
 					temps += (float)delta;
@@ -84,7 +98,9 @@ public partial class ComboDetector : Node
 					// era l'última tecla del combo
 					if (posicio == combos[c].Length - 1)
 					{
-							GD.Print($"Combo {c} completat");
+							if (acumulacions[c] < maxAcumulacions)
+									acumulacions[c]++;
+							GD.Print($"Combo {c} completat ({acumulacions[c]}/{maxAcumulacions})");
 							Reiniciar();
 							return;
 					}
@@ -102,5 +118,13 @@ public partial class ComboDetector : Node
 					GD.Print("Combo fallat");
 					Reiniciar();
 			}
+	}
+
+	// La bala s'emporta els efectes i la pila es buida
+	public int[] Buidar()
+	{
+			int[] efectes = acumulacions;
+			acumulacions = new int[combos.Length];
+			return efectes;
 	}
 }

@@ -20,6 +20,9 @@ public partial class Enemic : CharacterBody2D
 	// NOMÉS PER PROVES: en morir reapareix al mateix lloc al cap d'1 s
 	[Export]
 	public bool Reapareix { get; set; } = false;
+	
+	[Signal]
+	public delegate void EnemyDiedEventHandler();
 
 	// Ralentitza: multiplica la velocitat de l'enemic (1 = normal)
 	public float MultVelocitat { get; private set; } = 1.0f;
@@ -138,6 +141,7 @@ public partial class Enemic : CharacterBody2D
 					pare.AddChild(nou);
 				};
 			}
+			EmitSignal(SignalName.EnemyDied);
 			QueueFree();
 		}
 	}

@@ -44,4 +44,12 @@ public partial class Pathfinder : Node2D
 		
 		return path;
 	}
+	
+	public bool EsPosicioValida(Vector2 posicioGlobal){
+		Vector2I cell = Parets.LocalToMap(Parets.ToLocal(posicioGlobal));
+		bool valida = false;
+		
+		if (grid.IsInBoundsv(cell)) valida = !grid.IsPointSolid(cell);
+		return valida;
+	}
 }

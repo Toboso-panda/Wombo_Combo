@@ -12,6 +12,10 @@ public partial class Enemic : CharacterBody2D
 	// punts que dona en morir
 	[Export]
 	public int Punts { get; set; } = 10;
+	
+	// velocitat base del enemic
+	[Export]
+	public float Velocitat { get; set; } = 100.0f;
 
 	// NOMÉS PER PROVES: en morir reapareix al mateix lloc al cap d'1 s
 	[Export]
@@ -49,7 +53,19 @@ public partial class Enemic : CharacterBody2D
 		{
 			tempsAtraccio -= (float)delta;
 			GlobalPosition = GlobalPosition.MoveToward(puntAtraccio, VelocitatAtraccio * (float)delta);
+		} else {
+			Jugador jugador = GetTree().GetFirstNodeInGroup("jugador") as Jugador;
+			
+			if (jugador == null) {
+				Velocity = Vector2.Zero;
+			} else {
+				Vector2 dir = GlobalPosition.DirectionTo(jugador.GlobalPosition);
+				Velocity = dir * Velocitat * MultVelocitat;
+			}
 		}
+		
+		MoveAndSlide();
+		
 	}
 
 	public void Atraure(Vector2 punt)

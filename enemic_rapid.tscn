@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dd5wnyl4eke3d"]
+
+[ext_resource type="PackedScene" path="res://enemic.tscn" id="1_lhs16"]
+
+[node name="Enemic" unique_id=1439787212 instance=ExtResource("1_lhs16")]
+Vida = 1.5
+MalPerSegon = 15.0
+Punts = 15
+Velocitat = 200.0
+DuradaAtraccio = 0.2

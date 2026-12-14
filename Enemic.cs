@@ -12,10 +12,17 @@ public partial class Enemic : CharacterBody2D
 	// punts que dona en morir
 	[Export]
 	public int Punts { get; set; } = 10;
+	
+	// velocitat base del enemic
+	[Export]
+	public float Velocitat { get; set; } = 100.0f;
 
 	// NOMÉS PER PROVES: en morir reapareix al mateix lloc al cap d'1 s
 	[Export]
 	public bool Reapareix { get; set; } = false;
+	
+	[Signal]
+	public delegate void EnemyDiedEventHandler();
 
 	// Ralentitza: multiplica la velocitat de l'enemic (1 = normal)
 	public float MultVelocitat { get; private set; } = 1.0f;
@@ -28,10 +35,17 @@ public partial class Enemic : CharacterBody2D
 	public float DuradaAtraccio { get; set; } = 0.5f;
 	Vector2 puntAtraccio;
 	float tempsAtraccio = 0;
+	
+	// Variables pel moviment
+	private Pathfinder _pathfinder;
+	private Godot.Collections.Array<Vector2> _path;
+	private int _pathIndex = 0;
+	private float _tempsRecalcular = 0;
 
 	public override void _Ready()
 	{
 		AddToGroup("enemics");
+		_pathfinder = GetTree().GetFirstNodeInGroup("pathfinder") as Pathfinder;
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -49,6 +63,40 @@ public partial class Enemic : CharacterBody2D
 		{
 			tempsAtraccio -= (float)delta;
 			GlobalPosition = GlobalPosition.MoveToward(puntAtraccio, VelocitatAtraccio * (float)delta);
+		} else {
+			_PerseguirJugador(delta);
+		}
+		
+		MoveAndSlide();
+	}
+	
+	private void _PerseguirJugador(double delta){
+		Jugador jugador = GetTree().GetFirstNodeInGroup("jugador") as Jugador;
+		
+		if(jugador == null || _pathfinder == null){
+			Velocity = Vector2.Zero;
+		}else{
+			_tempsRecalcular -= (float)delta;
+			if(_tempsRecalcular <= 0){
+				_path = _pathfinder.GetPath(GlobalPosition, jugador.GlobalPosition);
+				if(_path.Count > 1) _pathIndex = 1;
+				else _pathIndex = 0;
+				_tempsRecalcular = 0.25f;
+			}
+			
+			Vector2 objectiu = _path[_pathIndex];
+			
+			if(GlobalPosition.DistanceTo(objectiu) < 16.0f){
+				_pathIndex++;
+				if (_pathIndex >= _path.Count){
+					Velocity = Vector2.Zero;
+					return;
+				}
+				objectiu = _path[_pathIndex];
+				
+			}
+			Vector2 dir = GlobalPosition.DirectionTo(objectiu);
+			Velocity = dir * Velocitat * MultVelocitat;
 		}
 	}
 
@@ -93,6 +141,7 @@ public partial class Enemic : CharacterBody2D
 					pare.AddChild(nou);
 				};
 			}
+			EmitSignal(SignalName.EnemyDied);
 			QueueFree();
 		}
 	}

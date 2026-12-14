@@ -1,19 +1,19 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bjcte68e2e7nn"]
 
-[ext_resource type="Script" path="res://Enemic.cs" id="1_enemic"]
+[ext_resource type="Script" uid="uid://bu5wj5y3wokrx" path="res://Enemic.cs" id="1_enemic"]
 [ext_resource type="Texture2D" uid="uid://bnmo7otdptgay" path="res://icon.svg" id="2_icon"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_enemic"]
-size = Vector2(64, 64)
+[sub_resource type="CircleShape2D" id="CircleShape2D_gav6p"]
+radius = 25.0
 
-[node name="Enemic" type="CharacterBody2D"]
+[node name="Enemic" type="CharacterBody2D" unique_id=1619378959]
 collision_mask = 3
 script = ExtResource("1_enemic")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-scale = Vector2(0.5, 0.5)
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=141256625]
 modulate = Color(1, 0.3, 0.3, 1)
+scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_icon")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-shape = SubResource("RectangleShape2D_enemic")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1377565855]
+shape = SubResource("CircleShape2D_gav6p")

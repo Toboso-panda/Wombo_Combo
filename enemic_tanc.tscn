@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://c2fvkrtlmlnt8"]
+
+[ext_resource type="PackedScene" uid="uid://bjcte68e2e7nn" path="res://enemic.tscn" id="1_ebc8f"]
+
+[node name="Enemic" unique_id=272251778 instance=ExtResource("1_ebc8f")]
+Vida = 8.0
+MalPerSegon = 30.0
+Punts = 40
+Velocitat = 80.0
+DuradaAtraccio = 0.7

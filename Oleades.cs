@@ -1,6 +1,7 @@
 using Godot;
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 
 public record Phase(string Name, double Duration, bool isWave, int NumOleada = 0);
 
@@ -19,6 +20,10 @@ public partial class Oleades : Node
 
 	[ExportGroup("Generació")]
 	[Export] public float MargePantalla { get; set; } = 40.0f;
+	
+	[ExportGroup("Interval d'aparició")]
+	[Export] public float IntervalMinim { get; set; } = 0.5f;
+	[Export] public float IntervalMaxim { get; set; } = 1.5f;
 	
 	private Timer _timer;
 	private int _oleadaActual = 0;
@@ -56,26 +61,32 @@ public partial class Oleades : Node
 	
 	private Vector2 _PosicioAleatoria(){
 		Viewport viewport = GetViewport();
-		
 		Rect2 pantalla = viewport.GetVisibleRect();
+		
+		float esquerra = pantalla.Position.X;
+		float dreta = pantalla.End.X;
+		float superior = pantalla.Position.Y;
+		float inferior = pantalla.End.Y;
+		
 		float amplada = pantalla.Size.X;
 		float alcada = pantalla.Size.Y;
+		
 		int costat = GD.RandRange(0,3);
 		
 		Vector2 posicioPantalla = Vector2.Zero;
 		
 		switch(costat){
 			case 0: //Sup
-				posicioPantalla = new Vector2(GD.Randf() * amplada, - MargePantalla);
+				posicioPantalla = new Vector2(esquerra + GD.Randf() * amplada, superior - MargePantalla);
 				break;
 			case 1: //Inf
-				posicioPantalla = new Vector2(GD.Randf() * amplada, + MargePantalla);
+				posicioPantalla = new Vector2(esquerra + GD.Randf() * amplada, inferior + MargePantalla);
 				break;
 			case 2: //Esq
-				posicioPantalla = new Vector2(amplada + MargePantalla, GD.Randf() * alcada);
+				posicioPantalla = new Vector2(esquerra - MargePantalla,superior + GD.Randf() * alcada);
 				break;
 			case 3: //Drt
-				posicioPantalla = new Vector2(-MargePantalla, GD.Randf() * alcada);
+				posicioPantalla = new Vector2(dreta + MargePantalla,superior + GD.Randf() * alcada);
 				break;
 		}
 		
@@ -97,13 +108,19 @@ public partial class Oleades : Node
 		}
 	}
 	
-	private void _GenerarOleada(int oleada){
+	private async Task _GenerarOleada(int oleada){
 		int quantitat = EnemicsInicials + (oleada - 1) * IncrementEnemics;
 		
 		GD.Print($"Oleada {oleada}: {quantitat} enemics");
 		
 		for (int i = 0; i < quantitat; i++){
 			_GenerarEnemic(oleada);
+			
+			if (i < quantitat - 1){
+				float interval = (float)GD.RandRange(IntervalMinim, IntervalMaxim);
+				
+				await ToSignal(GetTree().CreateTimer(interval), SceneTreeTimer.SignalName.Timeout);
+			}
 		}
 	}
 	
@@ -119,7 +136,6 @@ public partial class Oleades : Node
 		} else {
 			double duracion = 5.0 + _oleadaActual;
 			GD.Print($"Descandso {_oleadaActual}: {duracion}s");
-			_GenerarOleada(_oleadaActual);
 			_timer?.SetCrono(duracion, $"Descanso {_oleadaActual}");
 		}
 		_esDescanso = !_esDescanso;

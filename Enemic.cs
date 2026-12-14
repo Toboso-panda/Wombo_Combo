@@ -32,10 +32,17 @@ public partial class Enemic : CharacterBody2D
 	public float DuradaAtraccio { get; set; } = 0.5f;
 	Vector2 puntAtraccio;
 	float tempsAtraccio = 0;
+	
+	// Variables pel moviment
+	private Pathfinder _pathfinder;
+	private Godot.Collections.Array<Vector2> _path;
+	private int _pathIndex = 0;
+	private float _tempsRecalcular = 0;
 
 	public override void _Ready()
 	{
 		AddToGroup("enemics");
+		_pathfinder = GetTree().GetFirstNodeInGroup("pathfinder") as Pathfinder;
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -54,18 +61,40 @@ public partial class Enemic : CharacterBody2D
 			tempsAtraccio -= (float)delta;
 			GlobalPosition = GlobalPosition.MoveToward(puntAtraccio, VelocitatAtraccio * (float)delta);
 		} else {
-			Jugador jugador = GetTree().GetFirstNodeInGroup("jugador") as Jugador;
-			
-			if (jugador == null) {
-				Velocity = Vector2.Zero;
-			} else {
-				Vector2 dir = GlobalPosition.DirectionTo(jugador.GlobalPosition);
-				Velocity = dir * Velocitat * MultVelocitat;
-			}
+			_PerseguirJugador(delta);
 		}
 		
 		MoveAndSlide();
+	}
+	
+	private void _PerseguirJugador(double delta){
+		Jugador jugador = GetTree().GetFirstNodeInGroup("jugador") as Jugador;
 		
+		if(jugador == null || _pathfinder == null){
+			Velocity = Vector2.Zero;
+		}else{
+			_tempsRecalcular -= (float)delta;
+			if(_tempsRecalcular <= 0){
+				_path = _pathfinder.GetPath(GlobalPosition, jugador.GlobalPosition);
+				if(_path.Count > 1) _pathIndex = 1;
+				else _pathIndex = 0;
+				_tempsRecalcular = 0.25f;
+			}
+			
+			Vector2 objectiu = _path[_pathIndex];
+			
+			if(GlobalPosition.DistanceTo(objectiu) < 16.0f){
+				_pathIndex++;
+				if (_pathIndex >= _path.Count){
+					Velocity = Vector2.Zero;
+					return;
+				}
+				objectiu = _path[_pathIndex];
+				
+			}
+			Vector2 dir = GlobalPosition.DirectionTo(objectiu);
+			Velocity = dir * Velocitat * MultVelocitat;
+		}
 	}
 
 	public void Atraure(Vector2 punt)

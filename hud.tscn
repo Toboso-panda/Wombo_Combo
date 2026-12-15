@@ -55,7 +55,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="PauseMenu" type="Control" parent="." unique_id=391756537]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -86,6 +85,7 @@ offset_right = 120.0
 offset_bottom = 100.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 20
 alignment = 1
 
 [node name="Títol" type="Label" parent="PauseMenu/Contingut" unique_id=629091887]
@@ -97,3 +97,7 @@ vertical_alignment = 1
 [node name="Tornar" type="Button" parent="PauseMenu/Contingut" unique_id=706124147]
 layout_mode = 2
 text = "Torna al joc"
+
+[node name="MainMenu" type="Button" parent="PauseMenu/Contingut" unique_id=42170473]
+layout_mode = 2
+text = "Menú d'Inici"

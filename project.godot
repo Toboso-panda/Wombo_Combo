@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="WomboCombo"
-run/main_scene="uid://cgqom38a38jy6"
+run/main_scene="uid://dhkyawhuyis0g"
 config/features=PackedStringArray("4.7", "C#", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -90,4 +90,5 @@ pausa={
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"

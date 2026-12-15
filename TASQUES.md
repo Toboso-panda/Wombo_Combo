@@ -102,7 +102,8 @@ De més fàcil a més difícil. Amb 4 o 5 n'hi ha prou per dijous.
 - [x] Progrés del combo actual
 - [ ] Mostrar el combo actual encima del jugador y seguir su movimiento
 - [ ] Pantalla Home con opción de nueva partida
-- [ ] Pantalla Pausa amb reanudar i tornar al menu principal
+- [x] Pantalla Pausa amb reanudar
+- [ ] Pantalla Pausa amb tornar menú principal
 - [x] Pantalla de game over amb els punts
 - [ ] (No prioritari) Llista de combos a la pantalla
 - [ ] (No prioritario) Guardar récord asociado a un nick de 3 caracteres

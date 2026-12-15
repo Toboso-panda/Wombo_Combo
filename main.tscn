@@ -13,7 +13,17 @@
 [node name="Node2D" type="Node2D" unique_id=534925223]
 script = ExtResource("1_h2yge")
 
+[node name="Timer" type="CanvasLayer" parent="." unique_id=2025369543]
+
+[node name="Label" type="Label" parent="Timer" unique_id=1821458865]
+offset_left = 40.0
+offset_top = 15.0
+offset_right = 157.0
+offset_bottom = 38.0
+
 [node name="Mapa" parent="." unique_id=1000289041 instance=ExtResource("5_mapa")]
+visible = false
+position = Vector2(7, 7)
 
 [node name="Oleades" type="Node2D" parent="." unique_id=1855555169]
 script = ExtResource("5_5vw27")

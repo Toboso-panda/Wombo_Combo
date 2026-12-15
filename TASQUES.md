@@ -122,6 +122,6 @@ De més fàcil a més difícil. Amb 4 o 5 n'hi ha prou per dijous.
 
 ### 🟠 I. UX i controls — Responsable: ___
 
-- [ ] Reorganizar las teclas de combo para evitar conflictos ergonómicos con el movimiento y el disparo
+- [x] Reorganizar las teclas de combo para evitar conflictos ergonómicos con el movimiento y el disparo
 - [ ] Evaluar un esquema de controles habitual en juegos de acción: WASD para movimiento y flechas para acciones
 - [ ] Asegurar que los controles puedan utilizarse cómodamente mientras el jugador se mueve y dispara

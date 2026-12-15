@@ -92,9 +92,9 @@ De més fàcil a més difícil. Amb 4 o 5 n'hi ha prou per dijous.
 - [x] Vida i rebre mal
 - [x] Game over
 - [x] Reiniciar la partida
-- [ ] Feedback visual al recibir daño
-- [ ] Pequeño stun al recibir daño
-- [ ] Revisar y reorganizar las teclas de combo para facilitar el movimiento y el disparo
+- [x] Feedback visual al recibir daño
+- [x] Pequeño stun al recibir daño
+- [x] Revisar y reorganizar las teclas de combo para facilitar el movimiento y el disparo
 
 ### 🟠 F. Interfície — Responsable: ___
 - [x] Punts i vida
@@ -103,12 +103,12 @@ De més fàcil a més difícil. Amb 4 o 5 n'hi ha prou per dijous.
 - [ ] Mostrar el combo actual encima del jugador y seguir su movimiento
 - [ ] Pantalla Home con opción de nueva partida
 - [x] Pantalla Pausa amb reanudar
-- [ ] Pantalla Pausa amb tornar menú principal
+- [x] Pantalla Pausa amb tornar menú principal
 - [x] Pantalla de game over amb els punts
 - [ ] (No prioritari) Llista de combos a la pantalla
 - [ ] (No prioritario) Guardar récord asociado a un nick de 3 caracteres
 - [ ] (No prioritario) Consultar Top 10 desde Home
-- [ ] (No prioritario) Mostrar durante la partida el récord inmediatamente superior a la 
+- [ ] (No prioritario) Mostrar durante la partida el récord inmediatamente superior a la actual
 
 ### 🟡 G. Art i acabats — Responsable: Sofi
 - [ ] Sprites del player, els enemics i la bala

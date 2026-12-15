@@ -36,6 +36,7 @@ public partial class Jugador : CharacterBody2D
 	private float _tempsParpelleigRestant = 0.0f;
 
 	private bool _spriteVisible = true;
+	private Vector2 _ultimaDireccio = Vector2.Right;
 	public int Punts { get; private set; } = 0;
 
 	public override void _Ready()
@@ -60,6 +61,8 @@ public partial class Jugador : CharacterBody2D
 		}
 
 		Vector2 direction = Input.GetVector("move_left", "move_right", "move_up", "move_down");
+		
+		if (direction != Vector2.Zero) _ultimaDireccio = direction.Normalized();
 		
 		if (Vida > 0 && _tempsStunRestant <= 0) Velocity = direction * Speed;
 		else Velocity = direction * Speed;
@@ -105,12 +108,8 @@ public partial class Jugador : CharacterBody2D
 
 		int[] efectes = GetNode<ComboDetector>("ComboDetector").Buidar();
 
-		Vector2 mousePos = GetGlobalMousePosition();
-		Vector2 aimDir = (mousePos - GlobalPosition).Normalized();
-		if (aimDir == Vector2.Zero)
-		{
-			aimDir = Vector2.Right;
-		}
+		Vector2 aimDir = -daa_ultimaDireccio;
+		if (aimDir == Vector2.Zero) aimDir = Vector2.Right;
 
 		// Ventall: +2 bales per acumulació
 		int numBales = 1 + 2 * efectes[0];

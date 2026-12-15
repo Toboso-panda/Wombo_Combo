@@ -108,7 +108,7 @@ public partial class Jugador : CharacterBody2D
 
 		int[] efectes = GetNode<ComboDetector>("ComboDetector").Buidar();
 
-		Vector2 aimDir = -daa_ultimaDireccio;
+		Vector2 aimDir = -_ultimaDireccio;
 		if (aimDir == Vector2.Zero) aimDir = Vector2.Right;
 
 		// Ventall: +2 bales per acumulació

@@ -52,18 +52,18 @@ Acordeu entre tots:
 
 Agafa un paquet sencer i treballa'l en una sola branca. Marca't com a responsable.
 
-### 🔴 A. Enemics — Responsable: ___
-- [ ] Enemic base: persegueix el jugador
-- [ ] Vida i mort
-- [ ] Fa mal en tocar el jugador
-- [ ] Dona punts en morir
-- [ ] Enemic ràpid (poca vida, rapidesa)
-- [ ] Enemic tanc (molta vida, lent)
+### 🔴 A. Enemics — Responsable: Sofi
+- [x] Enemic base: persegueix el jugador
+- [x] Vida i mort
+- [x] Fa mal en tocar el jugador
+- [x] Dona punts en morir
+- [x] Enemic ràpid (poca vida, rapidesa)
+- [x] Enemic tanc (molta vida, lent)
 
 ### 🔴 B. Onades — Responsable: ___
-- [ ] El Timer fa sortir onades
-- [ ] Els enemics surten al voltant del jugador, fora de la pantalla
-- [ ] La dificultat puja amb el temps (més enemics, més tancs)
+- [x] El Timer fa sortir onades
+- [x] Els enemics surten al voltant del jugador, fora de la pantalla
+- [x] La dificultat puja amb el temps (més enemics, més tancs)
 
 ### 🔴 C. Pila d'efectes — Responsable: ___
 - [x] Connectar `ComboDetector` amb la pila d'efectes
@@ -92,15 +92,25 @@ De més fàcil a més difícil. Amb 4 o 5 n'hi ha prou per dijous.
 - [x] Vida i rebre mal
 - [x] Game over
 - [x] Reiniciar la partida
+- [x] Feedback visual al recibir daño
+- [x] Pequeño stun al recibir daño
+- [x] Revisar y reorganizar las teclas de combo para facilitar el movimiento y el disparo
 
 ### 🟠 F. Interfície — Responsable: ___
 - [x] Punts i vida
 - [x] Efectes carregats a la pila
 - [x] Progrés del combo actual
+- [ ] Mostrar el combo actual encima del jugador y seguir su movimiento
+- [ ] Pantalla Home con opción de nueva partida
+- [x] Pantalla Pausa amb reanudar
+- [x] Pantalla Pausa amb tornar menú principal
 - [x] Pantalla de game over amb els punts
 - [ ] (No prioritari) Llista de combos a la pantalla
+- [ ] (No prioritario) Guardar récord asociado a un nick de 3 caracteres
+- [ ] (No prioritario) Consultar Top 10 desde Home
+- [ ] (No prioritario) Mostrar durante la partida el récord inmediatamente superior a la actual
 
-### 🟡 G. Art i acabats — Responsable: ___
+### 🟡 G. Art i acabats — Responsable: Sofi
 - [ ] Sprites del player, els enemics i la bala
 - [ ] Partícules i colors dels efectes
 - [ ] Sacsejada de pantalla
@@ -109,3 +119,9 @@ De més fàcil a més difícil. Amb 4 o 5 n'hi ha prou per dijous.
 ### ⚪ H. Si sobra temps — Responsable: ___
 - [ ] Progressió: millores en matar X enemics o algun enemic concret
 - [ ] Mapa infinit
+
+### 🟠 I. UX i controls — Responsable: ___
+
+- [x] Reorganizar las teclas de combo para evitar conflictos ergonómicos con el movimiento y el disparo
+- [ ] Evaluar un esquema de controles habitual en juegos de acción: WASD para movimiento y flechas para acciones
+- [ ] Asegurar que los controles puedan utilizarse cómodamente mientras el jugador se mueve y dispara

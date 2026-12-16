@@ -14,7 +14,7 @@ public partial class Timer : Node2D
 	{
 		GD.Print("Inici");
 		// Si Label y Timer son hermanos dentro de CanvasLayer:
-		_etiquetaTimer = GetNodeOrNull<Label>("CanvasLayer/Label");
+		_etiquetaTimer = GetNodeOrNull<Label>("Timer/Label");
 		if (_etiquetaTimer == null)
 		{
 			GD.PushError("Timer: No se encontró '../Label'. Revisa dónde está el Label.");

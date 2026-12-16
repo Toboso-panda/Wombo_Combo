@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://crtd1jwjlupbi"]
 
 [ext_resource type="Script" uid="uid://cb7qonx4sepcl" path="res://Jugador.cs" id="1_omvyu"]
-[ext_resource type="Texture2D" uid="uid://bnmo7otdptgay" path="res://icon.svg" id="2_8o684"]
 [ext_resource type="PackedScene" uid="uid://yr61smrnqo0h" path="res://proyectil.tscn" id="2_ukil5"]
 [ext_resource type="Script" uid="uid://c3yvrsjntd6tx" path="res://ComboDetector.cs" id="3_combo"]
+[ext_resource type="Texture2D" uid="uid://cywfw8ndoy2uo" path="res://lilguy.png" id="3_ukil5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_af5g7"]
 size = Vector2(64, 64)
@@ -12,13 +12,13 @@ size = Vector2(64, 64)
 size = Vector2(72, 72)
 
 [node name="Jugador" type="CharacterBody2D" unique_id=963634290]
-script = ExtResource("1_omvyu")
 collision_mask = 3
+script = ExtResource("1_omvyu")
 ProyectilScene = ExtResource("2_ukil5")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=875796423]
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_8o684")
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("3_ukil5")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1579689607]
 shape = SubResource("RectangleShape2D_af5g7")
@@ -26,9 +26,9 @@ shape = SubResource("RectangleShape2D_af5g7")
 [node name="ComboDetector" type="Node" parent="." unique_id=748291035]
 script = ExtResource("3_combo")
 
-[node name="Hurtbox" type="Area2D" parent="."]
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1390100259]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1295321956]
 shape = SubResource("RectangleShape2D_hurtbox")
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=903586706]

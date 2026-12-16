@@ -6,7 +6,7 @@ public partial class Hud : CanvasLayer
 	public Jugador Jugador { get; set; }
 
 	string[] nomsEfectes = { "Ventall", "Mal", "Ralentitza", "Perfora", "Rebota", "Duplica", "Teledirigida", "Explota", "Agrupa" };
-	string[] nomsTecles = { "Q", "E", "R", "F" };
+	string[] nomsTecles = { "I", "J", "K", "L" };
 
 	Label etiquetaEstat;
 	Label etiquetaEfectes;

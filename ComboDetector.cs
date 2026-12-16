@@ -62,6 +62,7 @@ public partial class ComboDetector : Node
 			if (Input.IsActionJustPressed("disparar") && posicio > 0)
 			{
 					GD.Print("Combo trencat (dispar)");
+					So.Toca("fallat", 0.6f);
 					Reiniciar();
 			}
 
@@ -71,6 +72,7 @@ public partial class ComboDetector : Node
 					if (temps > tempsMaxim)
 					{
 							GD.Print("Combo fallat (temps)");
+							So.Toca("fallat", 0.6f);
 							Reiniciar();
 					}
 			}
@@ -78,7 +80,10 @@ public partial class ComboDetector : Node
 			for (int i = 1; i <= 4; i++)
 			{
 					if (Input.IsActionJustPressed($"slot_{i}"))
+					{
+							So.TocaTecla(i);
 							DetectarCombo(i);
+					}
 			}
 	}
 
@@ -105,6 +110,7 @@ public partial class ComboDetector : Node
 							if (acumulacions[c] < maxAcumulacions)
 									acumulacions[c]++;
 							GD.Print($"Combo {c} completat ({acumulacions[c]}/{maxAcumulacions})");
+							So.Toca("combo", 1.25f);
 							Reiniciar();
 							return;
 					}
@@ -120,6 +126,7 @@ public partial class ComboDetector : Node
 			else
 			{
 					GD.Print("Combo fallat");
+					So.Toca("fallat", 0.6f);
 					Reiniciar();
 			}
 	}

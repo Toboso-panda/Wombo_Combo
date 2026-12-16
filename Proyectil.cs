@@ -200,6 +200,7 @@ public partial class Proyectil : Area2D
 			}
 
 			enemic.RebreMal(Mal);
+			So.TocaVariat("impacte");
 
 			if (Efectes[8] > 0)
 			{

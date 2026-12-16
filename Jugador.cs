@@ -106,6 +106,8 @@ public partial class Jugador : CharacterBody2D
 			return;
 		}
 
+		So.TocaVariat("disparar");
+
 		int[] efectes = GetNode<ComboDetector>("ComboDetector").Buidar();
 
 		Vector2 aimDir = -_ultimaDireccio;
@@ -132,6 +134,7 @@ public partial class Jugador : CharacterBody2D
 	}
 	
 	private void _ActivarImpacte(){
+		So.Toca("mal");
 		
 		_tempsStunRestant = DuradaStun;
 		_tempsEntreImpactesRestant = IntervalEntreImpactes;

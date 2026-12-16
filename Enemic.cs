@@ -141,6 +141,7 @@ public partial class Enemic : CharacterBody2D
 					pare.AddChild(nou);
 				};
 			}
+			So.TocaVariat("mort");
 			EmitSignal(SignalName.EnemyDied);
 			QueueFree();
 		}

@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://dd5wnyl4eke3d" path="res://enemic_rapid.tscn" id="7_4c57u"]
 [ext_resource type="PackedScene" uid="uid://c2fvkrtlmlnt8" path="res://enemic_tanc.tscn" id="8_efxa6"]
 [ext_resource type="Script" uid="uid://dxk7rnesuye5o" path="res://GameManager.cs" id="9_kek77"]
+[ext_resource type="AudioStream" uid="uid://wq5f8opnlqvy" path="res://sons/new_audio_stream_mp_3.tres" id="10_4c57u"]
 
 [node name="Node2D" type="Node2D" unique_id=534925223]
 script = ExtResource("1_h2yge")
@@ -20,6 +21,7 @@ offset_left = 40.0
 offset_top = 15.0
 offset_right = 157.0
 offset_bottom = 38.0
+theme_override_colors/font_color = Color(0.12708169, 0.008467715, 0.05529075, 1)
 
 [node name="Mapa" parent="." unique_id=1000289041 instance=ExtResource("5_mapa")]
 position = Vector2(7, 7)
@@ -38,3 +40,8 @@ Jugador = NodePath("../Jugador")
 
 [node name="GameManager" type="Node2D" parent="." unique_id=456266659]
 script = ExtResource("9_kek77")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=518100441]
+stream = ExtResource("10_4c57u")
+autoplay = true
+playback_type = 1

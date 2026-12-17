@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bxyytrld87mmp"
+path="res://.godot/imported/white_records-pixel-fight-8-bit-arcade-music-background-music-for-video-44-second-208772 (2).mp3-8b50bfe78def0000a43ff0b9b3da8da8.mp3str"
+
+[deps]
+
+source_file="res://sons/white_records-pixel-fight-8-bit-arcade-music-background-music-for-video-44-second-208772 (2).mp3"
+dest_files=["res://.godot/imported/white_records-pixel-fight-8-bit-arcade-music-background-music-for-video-44-second-208772 (2).mp3-8b50bfe78def0000a43ff0b9b3da8da8.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

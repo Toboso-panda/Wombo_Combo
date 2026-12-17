@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dd5wnyl4eke3d"]
 
 [ext_resource type="PackedScene" uid="uid://bjcte68e2e7nn" path="res://enemic.tscn" id="1_lhs16"]
-[ext_resource type="Texture2D" uid="uid://77nphqjwfixg" path="res://e3.png" id="2_vjltk"]
+[ext_resource type="Texture2D" uid="uid://77nphqjwfixg" path="res://Assets/e3.png" id="2_vjltk"]
 
 [node name="Enemic" unique_id=1439787212 instance=ExtResource("1_lhs16")]
 Vida = 1.5

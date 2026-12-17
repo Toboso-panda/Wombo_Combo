@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c2fvkrtlmlnt8"]
 
 [ext_resource type="PackedScene" uid="uid://bjcte68e2e7nn" path="res://enemic.tscn" id="1_ebc8f"]
+[ext_resource type="Texture2D" uid="uid://bljsvksgkn8vj" path="res://Assets/e2.png" id="2_1lvr5"]
 
 [node name="Enemic" unique_id=272251778 instance=ExtResource("1_ebc8f")]
 Vida = 8.0
@@ -8,3 +9,7 @@ MalPerSegon = 30.0
 Punts = 40
 Velocitat = 80.0
 DuradaAtraccio = 0.7
+
+[node name="Sprite2D" parent="." index="0" unique_id=141256625]
+modulate = Color(1, 0.7764706, 0.5921569, 1)
+texture = ExtResource("2_1lvr5")

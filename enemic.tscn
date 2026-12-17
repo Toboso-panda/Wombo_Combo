@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bjcte68e2e7nn"]
 
 [ext_resource type="Script" uid="uid://bu5wj5y3wokrx" path="res://Enemic.cs" id="1_enemic"]
-[ext_resource type="Texture2D" uid="uid://cwgpdhr6x2bbj" path="res://e1.png" id="2_gav6p"]
+[ext_resource type="Texture2D" uid="uid://cwgpdhr6x2bbj" path="res://Assets/e1.png" id="2_gav6p"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_gav6p"]
 radius = 25.0

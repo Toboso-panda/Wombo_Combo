@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dbwyfk36lppxn"
-path="res://.godot/imported/Fons.png-479eb442a52ec76d512a0fb73d5da624.ctex"
+uid="uid://cb622fkacm4ru"
+path="res://.godot/imported/lilguy(1).png-c2ed5eed57d8913a3c222762b04e0537.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Fons.png"
-dest_files=["res://.godot/imported/Fons.png-479eb442a52ec76d512a0fb73d5da624.ctex"]
+source_file="res://Assets/lilguy(1).png"
+dest_files=["res://.godot/imported/lilguy(1).png-c2ed5eed57d8913a3c222762b04e0537.ctex"]
 
 [params]
 

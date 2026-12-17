@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://yr61smrnqo0h"]
 
 [ext_resource type="Script" uid="uid://drta6cdic1dy3" path="res://Proyectil.cs" id="1_etydj"]
-[ext_resource type="Texture2D" uid="uid://doh48tnmsb45g" path="res://bg.png" id="2_etydj"]
+[ext_resource type="Texture2D" uid="uid://doh48tnmsb45g" path="res://Assets/bg.png" id="2_etydj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_af5g7"]
 

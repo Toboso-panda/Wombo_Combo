@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://cb7qonx4sepcl" path="res://Jugador.cs" id="1_omvyu"]
 [ext_resource type="PackedScene" uid="uid://yr61smrnqo0h" path="res://proyectil.tscn" id="2_ukil5"]
 [ext_resource type="Script" uid="uid://c3yvrsjntd6tx" path="res://ComboDetector.cs" id="3_combo"]
-[ext_resource type="Texture2D" uid="uid://cywfw8ndoy2uo" path="res://lilguy.png" id="3_ukil5"]
+[ext_resource type="Texture2D" uid="uid://cb622fkacm4ru" path="res://Assets/lilguy(1).png" id="3_ukil5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_af5g7"]
 size = Vector2(64, 64)

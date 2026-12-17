@@ -23,7 +23,6 @@ public partial class Hud : CanvasLayer
 		etiquetaEfectes = GetNode<Label>("Efectes");
 		etiquetaCombo = GetNode<Label>("Combo");
 		gameOver = GetNode<Control>("GameOver");
-		etiquetaGameOver = GetNode<Label>("GameOver/Label");
 		gameOver.Visible = false;
 	}
 
@@ -58,8 +57,6 @@ public partial class Hud : CanvasLayer
 		if (Jugador.Vida <= 0)
 		{
 			gameOver.Visible = true;
-			etiquetaGameOver.Text = $"GAME OVER\nPunts: {Jugador.Punts}\n\nEnter per tornar a jugar";
-
 			if (Input.IsActionJustPressed("reiniciar"))
 			{
 				GetTree().Paused = false;

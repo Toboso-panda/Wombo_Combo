@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dhkyawhuyis0g"]
 
 [ext_resource type="Script" uid="uid://catkteufduo50" path="res://Home.cs" id="1_tt30a"]
-[ext_resource type="Texture2D" uid="uid://dbwyfk36lppxn" path="res://Fons.png" id="2_1ey7h"]
+[ext_resource type="Texture2D" uid="uid://dbwyfk36lppxn" path="res://Assets/Fons.png" id="2_1ey7h"]
 
 [node name="Home" type="Control" unique_id=249409695 node_paths=PackedStringArray("NewGameButton", "QuitButton")]
 layout_mode = 3
